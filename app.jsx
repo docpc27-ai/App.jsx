@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 function Card({ children, className = "" }) {
   return <div className={className}>{children}</div>;
 }
@@ -120,7 +120,15 @@ function simulateGlobal({ bank, al, pro, ptz, familyAnnual, familyInitial, extra
 }
 
 export default function App() {
-  const [projectCost] = useState(199800);
+  const [landCost, setLandCost] = useState(36000);
+  const [constructionCost, setConstructionCost] = useState(161000);
+  const [notaryFees, setNotaryFees] = useState(2800);
+  const [otherFees, setOtherFees] = useState(0);
+
+  const projectCost = useMemo(
+    () => landCost + constructionCost + notaryFees + otherFees,
+    [landCost, constructionCost, notaryFees, otherFees]
+  );
 
   const [apport, setApport] = useState(20000);
   const [familyInitial, setFamilyInitial] = useState(40000);
@@ -173,6 +181,20 @@ export default function App() {
   
       
   
+
+          <h2 className="section-title">Prix du terrain</h2>
+          <Input type="number" value={landCost} onChange={(e) => setLandCost(+e.target.value)} />
+
+          <h2 className="section-title">Prix de la construction</h2>
+          <Input type="number" value={constructionCost} onChange={(e) => setConstructionCost(+e.target.value)} />
+
+          <h2 className="section-title">Frais de notaire</h2>
+          <Input type="number" value={notaryFees} onChange={(e) => setNotaryFees(+e.target.value)} />
+
+          <h2 className="section-title">Frais annexes</h2>
+          <Input type="number" value={otherFees} onChange={(e) => setOtherFees(+e.target.value)} />
+
+          <p><b>Coût total du projet :</b> {projectCost.toLocaleString("fr-FR")} €</p>
 
           <h2 className="section-title">Mensualité globale</h2>
           <Input type="number" value={totalMonthly} onChange={(e) => setTotalMonthly(+e.target.value)} />
